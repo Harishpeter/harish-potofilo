@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion } from 'framer-motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -75,16 +74,21 @@ const experiences = [
 ];
 
 const ExperienceBackground = () => (
-  <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10 bg-[#050505]">
-    <motion.div
-      animate={{ x: [-20, 40, -20], y: [0, -30, 0] }}
-      transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-      className="absolute top-[20%] left-[5%] w-[40vw] h-[40vw] bg-[#06B6D4] rounded-full mix-blend-screen filter blur-[160px] opacity-10"
+  <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10 bg-[#06070D]">
+    <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_28%,rgba(16,185,129,0.18),transparent_28%),radial-gradient(circle_at_82%_18%,rgba(6,182,212,0.18),transparent_26%),linear-gradient(135deg,rgba(79,70,229,0.12),transparent_42%,rgba(16,185,129,0.1))]" />
+    <div className="absolute top-[14%] left-[4%] h-[28vw] w-[28vw] rounded-full bg-[#10B981] opacity-10 blur-[85px]" />
+    <div className="absolute bottom-[8%] right-[6%] h-[26vw] w-[26vw] rounded-full bg-[#06B6D4] opacity-8 blur-[80px]" />
+    <div
+      className="absolute inset-0 opacity-[0.08]"
+      style={{
+        backgroundImage:
+          'linear-gradient(rgba(148,163,184,0.55) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.55) 1px, transparent 1px)',
+        backgroundSize: '72px 72px',
+        transform: 'perspective(700px) rotateX(62deg) translateY(-18%) scale(1.25)',
+        transformOrigin: 'top',
+      }}
     />
-    {/* Animated lines for timeline feel */}
-    <div className="absolute inset-0 opacity-[0.03]" style={{
-      backgroundImage: 'repeating-linear-gradient(90deg, rgba(255,255,255,1) 0px, rgba(255,255,255,1) 1px, transparent 1px, transparent 80px)',
-    }} />
+    <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#050505] via-[#050505]/70 to-transparent" />
   </div>
 );
 
@@ -102,10 +106,19 @@ const Experience = () => {
         height: '100%', duration: 2, ease: 'power2.inOut',
       });
       gsap.utils.toArray('.timeline-item').forEach((item: any) => {
-        gsap.to(item, {
-          scrollTrigger: { trigger: item, start: 'top 88%', toggleActions: 'play none none reverse' },
-          x: 0, opacity: 1, duration: 0.9, ease: 'back.out(1.2)',
-        });
+        gsap.fromTo(
+          item,
+          { x: -34, y: 24, opacity: 0, scale: 0.98 },
+          {
+            scrollTrigger: { trigger: item, start: 'top 88%', toggleActions: 'play none none reverse' },
+            x: 0,
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.68,
+            ease: 'power2.out',
+          }
+        );
       });
     }, containerRef);
     return () => ctx.revert();
@@ -114,7 +127,7 @@ const Experience = () => {
   return (
     <section ref={containerRef} id="experience" className="relative w-full py-24 px-6 z-10">
       <ExperienceBackground />
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <div className="exp-title mb-16 opacity-0 translate-y-10">
           <h2 className="text-4xl md:text-6xl font-bold text-white tracking-tight">
             Experience & <span className="text-[#06B6D4]">Education.</span>
@@ -125,7 +138,9 @@ const Experience = () => {
           <div className="absolute left-0 top-0 w-px h-0 bg-gradient-to-b from-[#4F46E5] via-[#06B6D4] to-[#A855F7] timeline-line z-0" />
 
           <div className="space-y-10">
-            {experiences.map((exp, index) => (
+            {experiences.map((exp, index) => {
+              const isAnalytics = exp.role.includes('Data Analytics');
+              return (
               <div
                 key={index}
                 className="timeline-item relative pl-8 md:pl-12 group opacity-0 -translate-x-10 z-10"
@@ -136,30 +151,40 @@ const Experience = () => {
                   style={{ background: exp.color, boxShadow: `0 0 12px ${exp.color}` }}
                 />
 
-                <div className="glass-panel p-8 group-hover:border-[rgba(255,255,255,0.15)] transition-all duration-400">
-                  <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span
-                      className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest"
-                      style={{ background: exp.color + '20', color: exp.color, border: `1px solid ${exp.color}40` }}
-                    >
-                      {exp.type}
-                    </span>
-                    <span className="text-[#94A3B8] text-xs font-mono tracking-widest">{exp.year}</span>
+                <div
+                  className={`reactive-card glass-panel p-8 transition-all duration-400 group-hover:border-[rgba(255,255,255,0.15)] ${
+                    isAnalytics ? 'border-[#10B981]/25 bg-[rgba(2,12,18,0.82)] shadow-[0_28px_80px_-34px_rgba(16,185,129,0.8)]' : ''
+                  }`}
+                  style={{ '--accent': exp.color } as React.CSSProperties}
+                >
+                  <div>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-3 mb-4">
+                        <span
+                          className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest"
+                          style={{ background: exp.color + '20', color: exp.color, border: `1px solid ${exp.color}40` }}
+                        >
+                          {exp.type}
+                        </span>
+                        <span className="text-[#94A3B8] text-xs font-mono tracking-widest">{exp.year}</span>
+                      </div>
+                      <h3 className={`${isAnalytics ? 'text-3xl' : 'text-2xl'} font-bold text-white mb-1 tracking-tight`}>{exp.role}</h3>
+                      <span className="text-[#94A3B8] text-base font-medium block mb-2">{exp.company}</span>
+                      <span className="text-[#64748B] text-xs font-mono mb-5 block">{exp.location}</span>
+                      <ul className="space-y-2">
+                        {exp.description.map((point, i) => (
+                          <li key={i} className="flex items-start gap-3 text-[#CBD5E1] text-sm font-light leading-relaxed">
+                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: exp.color }} />
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
-                  <h3 className="text-2xl font-bold text-white mb-1 tracking-tight">{exp.role}</h3>
-                  <span className="text-[#94A3B8] text-base font-medium block mb-2">{exp.company}</span>
-                  <span className="text-[#64748B] text-xs font-mono mb-5 block">{exp.location}</span>
-                  <ul className="space-y-2">
-                    {exp.description.map((point, i) => (
-                      <li key={i} className="flex items-start gap-3 text-[#94A3B8] text-sm font-light leading-relaxed">
-                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: exp.color }} />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

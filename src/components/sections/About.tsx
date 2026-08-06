@@ -38,14 +38,34 @@ const About = () => {
 
   useEffect(() => {
     let ctx = gsap.context(() => {
-      gsap.to('.about-content', {
-        scrollTrigger: { trigger: '.about-content', start: 'top 80%', toggleActions: 'play none none reverse' },
-        y: 0, opacity: 1, duration: 1.2, ease: 'power3.out',
-      });
-      gsap.from('.about-stat', {
-        scrollTrigger: { trigger: '.about-stats', start: 'top 85%', toggleActions: 'play none none reverse' },
-        y: 30, opacity: 0, stagger: 0.1, duration: 0.8, ease: 'back.out(1.2)',
-      });
+      gsap.fromTo(
+        '.about-content',
+        { y: 80, opacity: 0, scale: 0.95, rotateX: 12, rotateY: -6, transformPerspective: 1100 },
+        {
+          scrollTrigger: { trigger: '.about-content', start: 'top 82%', toggleActions: 'play none none reverse' },
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          rotateX: 0,
+          rotateY: 0,
+          duration: 1,
+          ease: 'power3.out',
+        }
+      );
+      gsap.fromTo(
+        '.about-stat',
+        { y: 36, opacity: 0, scale: 0.9, rotateX: 14, transformPerspective: 900 },
+        {
+          scrollTrigger: { trigger: '.about-stats', start: 'top 85%', toggleActions: 'play none none reverse' },
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          rotateX: 0,
+          stagger: 0.08,
+          duration: 0.75,
+          ease: 'power3.out',
+        }
+      );
     }, containerRef);
     return () => ctx.revert();
   }, []);
@@ -54,7 +74,7 @@ const About = () => {
     <section ref={containerRef} id="about" className="relative w-full py-24 px-6 z-10">
       <AboutBackground />
       <div className="max-w-6xl mx-auto flex flex-col gap-12">
-        <div className="about-content glass-panel p-10 md:p-14 opacity-0 translate-y-10">
+        <div className="about-content reactive-card glass-panel p-10 md:p-14 opacity-0 translate-y-10" style={{ '--accent': '#06B6D4' } as React.CSSProperties}>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">
             About <span className="text-[#06B6D4]">Me.</span>
           </h2>
@@ -68,15 +88,15 @@ const About = () => {
               </p>
             </div>
             <div className="md:w-64 flex flex-col gap-4">
-              <div className="glass-panel p-5">
+              <div className="reactive-card glass-panel p-5" style={{ '--accent': '#4F46E5' } as React.CSSProperties}>
                 <p className="text-xs text-[#64748B] uppercase tracking-widest mb-1">Location</p>
                 <p className="text-white font-medium">Coimbatore, Tamil Nadu</p>
               </div>
-              <div className="glass-panel p-5">
+              <div className="reactive-card glass-panel p-5" style={{ '--accent': '#06B6D4' } as React.CSSProperties}>
                 <p className="text-xs text-[#64748B] uppercase tracking-widest mb-1">Specialization</p>
                 <p className="text-white font-medium">Python Full Stack + UI/UX</p>
               </div>
-              <div className="glass-panel p-5">
+              <div className="reactive-card glass-panel p-5" style={{ '--accent': '#22C55E' } as React.CSSProperties}>
                 <p className="text-xs text-[#64748B] uppercase tracking-widest mb-1">Status</p>
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse shadow-[0_0_6px_#22C55E]" />
@@ -89,7 +109,7 @@ const About = () => {
           {/* Stats */}
           <div className="about-stats grid grid-cols-2 md:grid-cols-4 gap-5 mt-10 pt-10 border-t border-[rgba(255,255,255,0.08)]">
             {stats.map((stat, i) => (
-              <div key={i} className="about-stat text-center group cursor-default">
+              <div key={i} className="about-stat reactive-card rounded-2xl p-4 text-center group cursor-default" style={{ '--accent': stat.color } as React.CSSProperties}>
                 <span className="block text-4xl font-bold text-white mb-1 transition-colors duration-300" style={{ textShadow: `0 0 20px ${stat.color}60` }}>
                   {stat.value}
                 </span>

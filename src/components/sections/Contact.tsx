@@ -93,8 +93,8 @@ const Contact = () => {
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative overflow-hidden rounded-[18px] border border-white/10 bg-[#0A0A14]/90 p-6 shadow-[0_22px_70px_-35px_rgba(0,0,0,0.9)] transition-all duration-300 hover:-translate-y-1 hover:border-white/20 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#050505]"
-                style={{ '--tw-ring-color': item.color } as React.CSSProperties}
+                className="reactive-card group relative overflow-hidden rounded-[18px] border border-white/10 bg-[#0A0A14]/90 p-6 shadow-[0_22px_70px_-35px_rgba(0,0,0,0.9)] transition-all duration-300 hover:-translate-y-1 hover:border-white/20 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#050505]"
+                style={{ '--tw-ring-color': item.color, '--accent': item.color } as React.CSSProperties}
               >
                 <div
                   className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -126,7 +126,8 @@ const Contact = () => {
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mt-6 overflow-hidden rounded-[22px] border border-white/10 bg-[#0A0A14]/90 p-6 shadow-[0_22px_70px_-35px_rgba(0,0,0,0.9)] md:p-7"
+          className="reactive-card relative mt-6 overflow-hidden rounded-[22px] border border-white/10 bg-[#0A0A14]/90 p-6 shadow-[0_22px_70px_-35px_rgba(0,0,0,0.9)] md:p-7"
+          style={{ '--accent': '#22C55E' } as React.CSSProperties}
         >
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(34,197,94,0.16),transparent_48%)]" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(56,189,248,0.11),transparent_45%)]" />
@@ -143,7 +144,8 @@ const Contact = () => {
               {availabilityItems.map((item) => (
                 <div
                   key={item}
-                  className="flex min-h-24 items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-4"
+                  className="reactive-card flex min-h-24 items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-4"
+                  style={{ '--accent': '#22C55E' } as React.CSSProperties}
                 >
                   <span className="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-[#22C55E]/10 text-[#22C55E]">
                     <CheckCircle2 size={18} />

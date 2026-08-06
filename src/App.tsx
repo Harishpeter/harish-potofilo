@@ -3,7 +3,6 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AnimatePresence } from 'framer-motion';
-import Cursor from './components/ui/Cursor';
 import Loader from './components/ui/Loader';
 import Navbar from './components/ui/Navbar';
 import Hero from './components/sections/Hero';
@@ -20,55 +19,51 @@ function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Initialize Lenis for buttery smooth scrolling
     const lenis = new Lenis({
-      duration: 1.5, // slightly slower for cinematic feel
+      duration: 0.75,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       direction: 'vertical',
       gestureDirection: 'vertical',
       smooth: true,
-      mouseMultiplier: 1.2,
+      mouseMultiplier: 1,
       smoothTouch: false,
-      touchMultiplier: 2,
+      touchMultiplier: 1.4,
       infinite: false,
     });
 
     lenis.on('scroll', ScrollTrigger.update);
 
-    gsap.ticker.add((time) => {
+    const raf = (time: number) => {
       lenis.raf(time * 1000);
-    });
+    };
+
+    gsap.ticker.add(raf);
 
     gsap.ticker.lagSmoothing(0);
 
     return () => {
       lenis.destroy();
-      gsap.ticker.remove((time) => {
-        lenis.raf(time * 1000);
-      });
+      gsap.ticker.remove(raf);
     };
   }, []);
 
   return (
     <div className="relative w-full min-h-screen bg-[#050505] overflow-hidden">
-      <Cursor />
       <Navbar />
       
-      <AnimatePresence mode="wait">
+      <main className="relative z-10 w-full flex flex-col items-center">
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Experience />
+        <Certifications />
+        <Contact />
+      </main>
+
+      <AnimatePresence>
         {loading && <Loader key="loader" onLoaded={() => setLoading(false)} />}
       </AnimatePresence>
-
-      {!loading && (
-        <main className="relative z-10 w-full flex flex-col items-center">
-          <Hero />
-          <About />
-          <Skills />
-          <Projects />
-          <Experience />
-          <Certifications />
-          <Contact />
-        </main>
-      )}
     </div>
   );
 }

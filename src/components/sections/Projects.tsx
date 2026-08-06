@@ -1,13 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
-import { FaGithub } from 'react-icons/fa';
 
 gsap.registerPlugin(ScrollTrigger);
-
-const GITHUB_URL = 'https://github.com/Harishpeter/Harishpalanisamy';
 
 const softwareProjects = [
   {
@@ -23,7 +18,6 @@ const softwareProjects = [
     imageLabel: 'CRM Business Dashboard',
     imageWords: ['Leads', 'Deals', 'Contacts', 'Reports'],
     color: '#06B6D4',
-    githubUrl: GITHUB_URL,
   },
   {
     title: 'DigiDARA AI Academy',
@@ -38,7 +32,6 @@ const softwareProjects = [
     imageLabel: 'Learning Management System',
     imageWords: ['Courses', 'Quizzes', 'Certificates', 'AI Tutor'],
     color: '#A855F7',
-    githubUrl: GITHUB_URL,
   },
   {
     title: 'Nexus Shop',
@@ -53,7 +46,6 @@ const softwareProjects = [
     imageLabel: 'E-Commerce Storefront',
     imageWords: ['Products', 'Cart', 'Checkout', 'Orders'],
     color: '#10B981',
-    githubUrl: GITHUB_URL,
   },
   {
     title: 'Portfolio Website',
@@ -68,7 +60,6 @@ const softwareProjects = [
     imageLabel: 'Frontend Portfolio UI',
     imageWords: ['React UI', 'Motion Design', 'Responsive Sections'],
     color: '#4F46E5',
-    githubUrl: GITHUB_URL,
   },
 ];
 
@@ -118,16 +109,8 @@ const projectGroups = [
 
 const ProjectsBackground = () => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10 bg-[#050505]">
-    <motion.div
-      animate={{ x: [0, 80, 0], y: [0, -60, 0] }}
-      transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
-      className="absolute top-[20%] right-[5%] w-[45vw] h-[45vw] bg-[#4F46E5] rounded-full mix-blend-screen filter blur-[160px] opacity-15"
-    />
-    <motion.div
-      animate={{ x: [0, -50, 0], y: [0, 80, 0] }}
-      transition={{ duration: 25, repeat: Infinity, ease: 'easeInOut' }}
-      className="absolute bottom-[10%] left-[5%] w-[35vw] h-[35vw] bg-[#A855F7] rounded-full mix-blend-screen filter blur-[140px] opacity-10"
-    />
+    <div className="absolute top-[18%] right-[6%] h-[32vw] w-[32vw] rounded-full bg-[#4F46E5] opacity-8 blur-[90px]" />
+    <div className="absolute bottom-[12%] left-[6%] h-[26vw] w-[26vw] rounded-full bg-[#A855F7] opacity-6 blur-[80px]" />
   </div>
 );
 
@@ -146,7 +129,6 @@ const ProjectPreview = ({
   image,
   imageLabel,
   imageWords = [],
-  href,
 }: {
   type: string;
   color: string;
@@ -154,11 +136,10 @@ const ProjectPreview = ({
   image?: string;
   imageLabel?: string;
   imageWords?: string[];
-  href?: string;
 }) => {
   if (image) {
-    const imagePreview = (
-      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#060812] shadow-[0_18px_50px_-28px_rgba(6,182,212,0.65)] transition-all duration-300 group-hover/preview:border-white/20 group-hover/preview:shadow-[0_22px_60px_-30px_rgba(6,182,212,0.95)]">
+    return (
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#060812] shadow-[0_14px_34px_-24px_rgba(6,182,212,0.65)] transition-colors duration-300 group-hover/preview:border-white/20">
         <div
           className="pointer-events-none absolute inset-x-0 top-0 z-10 h-20 sm:h-28"
           style={{
@@ -221,48 +202,26 @@ const ProjectPreview = ({
             </div>
           </>
         )}
-        <span className="absolute right-3 top-3 z-30 hidden rounded-full border border-white/10 bg-[#05070D]/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#CBD5E1] opacity-0 backdrop-blur transition-opacity duration-300 group-hover/preview:opacity-100 sm:block">
-          Open Link
-        </span>
         <img
           src={image}
           alt={`${title} project preview`}
           width={1536}
           height={1024}
           loading="lazy"
-          className="aspect-[3/2] w-full object-cover transition-transform duration-500 sm:group-hover/preview:scale-[1.025]"
+          className="aspect-[3/2] w-full object-cover"
         />
       </div>
-    );
-
-    if (!href) {
-      return <div className="mb-6">{imagePreview}</div>;
-    }
-
-    return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Open GitHub link for ${title}`}
-        className="group/preview mb-6 block focus:outline-none focus:ring-2 focus:ring-[#06B6D4] focus:ring-offset-2 focus:ring-offset-[#050505]"
-      >
-        {imagePreview}
-      </a>
     );
   }
 
   const preview = (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#060812] shadow-[0_18px_50px_-28px_rgba(6,182,212,0.65)] transition-all duration-300 group-hover/preview:border-white/20 group-hover/preview:shadow-[0_22px_60px_-30px_rgba(6,182,212,0.95)]">
+    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#060812] shadow-[0_14px_34px_-24px_rgba(6,182,212,0.65)] transition-colors duration-300 group-hover/preview:border-white/20">
     <div className="flex h-8 items-center gap-1.5 border-b border-white/10 px-3">
       <span className="h-2 w-2 rounded-full bg-[#FF5F57]/70" />
       <span className="h-2 w-2 rounded-full bg-[#FEBC2E]/70" />
       <span className="h-2 w-2 rounded-full bg-[#28C840]/70" />
     </div>
     <div className="relative border-b border-white/10 bg-[#091426] px-5 py-5">
-      <span className="absolute right-4 top-4 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#94A3B8] opacity-0 transition-opacity duration-300 group-hover/preview:opacity-100">
-        Open Link
-      </span>
       <div className="absolute left-8 right-8 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-[#EAB308]/80 to-transparent" />
       <div className="absolute left-1/2 top-2 h-3 w-16 -translate-x-1/2 rounded-full bg-[#EAB308]/70 blur-md" />
       <div className="absolute bottom-2 left-1/2 h-3 w-16 -translate-x-1/2 rounded-full bg-[#EAB308]/50 blur-md" />
@@ -369,21 +328,7 @@ const ProjectPreview = ({
   </div>
   );
 
-  if (!href) {
-    return <div className="mb-6">{preview}</div>;
-  }
-
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Open GitHub link for ${title}`}
-      className="group/preview mb-6 block focus:outline-none focus:ring-2 focus:ring-[#06B6D4] focus:ring-offset-2 focus:ring-offset-[#050505]"
-    >
-      {preview}
-    </a>
-  );
+  return <div className="mb-6">{preview}</div>;
 };
 
 const Projects = () => {
@@ -400,44 +345,23 @@ const Projects = () => {
       });
 
       gsap.utils.toArray('.project-card').forEach((card) => {
-        gsap.to(card as Element, {
-          scrollTrigger: { trigger: card as Element, start: 'top 88%', toggleActions: 'play none none reverse' },
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 1.1,
-          ease: 'power3.out',
-        });
+        gsap.fromTo(
+          card as Element,
+          { y: 48, opacity: 0, scale: 0.98 },
+          {
+            scrollTrigger: { trigger: card as Element, start: 'top 88%', toggleActions: 'play none none reverse' },
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.65,
+            ease: 'power2.out',
+          }
+        );
       });
     }, containerRef);
 
     return () => ctx.revert();
   }, []);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const card = e.currentTarget;
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const xPct = (x / rect.width - 0.5) * 14;
-    const yPct = (y / rect.height - 0.5) * -14;
-
-    gsap.to(card.querySelector('.card-inner'), {
-      rotateX: yPct,
-      rotateY: xPct,
-      duration: 0.5,
-      ease: 'power2.out',
-    });
-  };
-
-  const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
-    gsap.to(e.currentTarget.querySelector('.card-inner'), {
-      rotateX: 0,
-      rotateY: 0,
-      duration: 0.8,
-      ease: 'elastic.out(1, 0.3)',
-    });
-  };
 
   return (
     <section ref={containerRef} id="projects" className="relative w-full py-24 px-6 z-10">
@@ -469,14 +393,11 @@ const Projects = () => {
                 {group.items.map((project, index) => (
                   <div
                     key={`${group.title}-${project.title}-${index}`}
-                    onMouseMove={handleMouseMove}
-                    onMouseLeave={handleMouseLeave}
-                    className="project-card opacity-0 translate-y-16 scale-95"
-                    style={{ perspective: '1200px' }}
+                    className="project-card opacity-0 translate-y-16 scale-95 transition-transform duration-300 hover:-translate-y-1"
                   >
                     <div
-                      className="card-inner relative rounded-[24px] overflow-hidden group cursor-pointer border border-[rgba(255,255,255,0.08)] bg-[#0A0A14] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.6)] h-full"
-                      style={{ transformStyle: 'preserve-3d', minHeight: group.hasLinks ? '680px' : '430px' }}
+                      className="card-inner reactive-card relative rounded-[24px] overflow-hidden group cursor-pointer border border-[rgba(255,255,255,0.08)] bg-[#0A0A14] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.6)] h-full"
+                      style={{ minHeight: group.hasLinks ? '680px' : '430px', '--accent': project.color } as React.CSSProperties}
                     >
                       <div className="absolute top-0 left-0 w-full h-11 bg-[rgba(255,255,255,0.02)] border-b border-[rgba(255,255,255,0.05)] flex items-center px-5 z-20">
                         <BrowserDots />
@@ -497,7 +418,6 @@ const Projects = () => {
                             image={'image' in project ? project.image : undefined}
                             imageLabel={'imageLabel' in project ? project.imageLabel : undefined}
                             imageWords={'imageWords' in project ? project.imageWords : undefined}
-                            href={'githubUrl' in project ? project.githubUrl : undefined}
                           />
                         )}
                         <span
@@ -540,28 +460,7 @@ const Projects = () => {
                           ))}
                         </div>
 
-                        {group.hasLinks ? (
-                          <div className="mt-auto flex gap-3 items-center">
-                            <a
-                              href={'githubUrl' in project ? project.githubUrl : GITHUB_URL}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label={`Open GitHub for ${project.title}`}
-                              className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[rgba(255,255,255,0.1)] text-white text-sm font-medium hover:bg-[rgba(255,255,255,0.05)] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#06B6D4] focus:ring-offset-2 focus:ring-offset-[#050505]"
-                            >
-                              <FaGithub size={15} /> GitHub
-                            </a>
-                            <button
-                              type="button"
-                              disabled
-                              aria-label={`${project.title} live demo coming soon`}
-                              className="flex cursor-not-allowed items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white opacity-60"
-                              style={{ background: project.color }}
-                            >
-                              <ExternalLink size={15} /> Demo Soon
-                            </button>
-                          </div>
-                        ) : (
+                        {!group.hasLinks && (
                           <div className="mt-auto border-t border-white/10 pt-5">
                             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#64748B]">
                               Project Summary

@@ -57,10 +57,20 @@ const Certifications = () => {
         y: 0, opacity: 1, duration: 1, ease: 'power3.out',
       });
       gsap.utils.toArray('.cert-card').forEach((card: any) => {
-        gsap.to(card, {
-          scrollTrigger: { trigger: card, start: 'top 90%', toggleActions: 'play none none reverse' },
-          y: 0, opacity: 1, duration: 0.8, ease: 'back.out(1.2)',
-        });
+        gsap.fromTo(
+          card,
+          { y: 70, opacity: 0, scale: 0.94, rotateX: 12, rotateY: -8, transformPerspective: 1000 },
+          {
+            scrollTrigger: { trigger: card, start: 'top 90%', toggleActions: 'play none none reverse' },
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            rotateX: 0,
+            rotateY: 0,
+            duration: 0.85,
+            ease: 'power3.out',
+          }
+        );
       });
     }, containerRef);
     return () => ctx.revert();
@@ -81,7 +91,8 @@ const Certifications = () => {
           {certifications.map((cert, index) => (
             <div
               key={index}
-              className="cert-card glass-panel p-8 opacity-0 translate-y-10 group hover:-translate-y-1 transition-all duration-300 cursor-default"
+              className="cert-card reactive-card glass-panel p-8 opacity-0 translate-y-10 group hover:-translate-y-1 transition-all duration-300 cursor-default"
+              style={{ '--accent': cert.color } as React.CSSProperties}
             >
               <div className="flex items-start justify-between mb-5">
                 <div

@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion } from 'framer-motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -39,16 +38,8 @@ const SkillsBackground = () => (
         backgroundSize: '60px 60px',
       }}
     />
-    <motion.div
-      animate={{ scale: [1, 1.3, 1], opacity: [0.15, 0.25, 0.15] }}
-      transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-      className="absolute top-[30%] left-[50%] -translate-x-1/2 w-[50vw] h-[50vw] bg-[#4F46E5] rounded-full mix-blend-screen filter blur-[180px]"
-    />
-    <motion.div
-      animate={{ y: [0, -40, 0] }}
-      transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-      className="absolute bottom-0 right-[10%] w-[30vw] h-[30vw] bg-[#06B6D4] rounded-full mix-blend-screen filter blur-[150px] opacity-10"
-    />
+    <div className="absolute top-[30%] left-[50%] -translate-x-1/2 w-[42vw] h-[42vw] bg-[#4F46E5] rounded-full mix-blend-screen blur-[120px] opacity-12" />
+    <div className="absolute bottom-0 right-[10%] w-[26vw] h-[26vw] bg-[#06B6D4] rounded-full mix-blend-screen blur-[100px] opacity-8" />
   </div>
 );
 
@@ -62,10 +53,20 @@ const Skills = () => {
         y: 0, opacity: 1, duration: 1, ease: 'power3.out',
       });
       gsap.utils.toArray('.skill-category').forEach((el: any) => {
-        gsap.to(el, {
-          scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' },
-          y: 0, opacity: 1, duration: 0.9, ease: 'back.out(1.2)',
-        });
+        gsap.fromTo(
+          el,
+          { y: 70, opacity: 0, scale: 0.94, rotateX: 14, rotateY: -8, transformPerspective: 1000 },
+          {
+            scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' },
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            rotateX: 0,
+            rotateY: 0,
+            duration: 0.95,
+            ease: 'power3.out',
+          }
+        );
       });
     }, containerRef);
     return () => ctx.revert();
@@ -86,8 +87,8 @@ const Skills = () => {
           {skillCategories.map((cat, idx) => (
             <div
               key={idx}
-              className="skill-category glass-panel p-8 opacity-0 translate-y-10 group hover:-translate-y-1 transition-transform duration-300"
-              style={{ borderTopColor: cat.color + '40' }}
+              className="skill-category reactive-card glass-panel p-8 opacity-0 translate-y-10 group hover:-translate-y-1 transition-transform duration-300"
+              style={{ borderTopColor: cat.color + '40', '--accent': cat.color } as React.CSSProperties}
             >
               <div className="flex items-center gap-3 mb-6">
                 <span
