@@ -221,20 +221,7 @@ const Hero = () => {
             </div>
           </div>
 
-          <div className="hero-anim grid w-full max-w-3xl grid-cols-1 gap-4 border-t border-[rgba(255,255,255,0.1)] pt-6 sm:grid-cols-3">
-            <div className="reactive-card glass-card flex flex-col items-center justify-center p-5 lg:items-start" style={{ '--accent': '#4F46E5' } as React.CSSProperties}>
-              <span className="mb-1 text-3xl font-bold text-white">5+</span>
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#94A3B8]">Years Learning</span>
-            </div>
-            <div className="reactive-card glass-card flex flex-col items-center justify-center p-5 lg:items-start" style={{ '--accent': '#06B6D4' } as React.CSSProperties}>
-              <span className="mb-1 text-3xl font-bold text-white">20+</span>
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#94A3B8]">Projects Built</span>
-            </div>
-            <div className="reactive-card glass-card flex flex-col items-center justify-center p-5 lg:items-start" style={{ '--accent': '#A855F7' } as React.CSSProperties}>
-              <span className="mb-1 text-3xl font-bold text-white">15+</span>
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#94A3B8]">Technologies</span>
-            </div>
-          </div>
+
         </div>
 
         <motion.div

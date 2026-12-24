@@ -26,12 +26,7 @@ const AboutBackground = () => (
   </div>
 );
 
-const stats = [
-  { value: '5+', label: 'Years Learning', color: '#4F46E5' },
-  { value: '20+', label: 'Projects Built', color: '#06B6D4' },
-  { value: '15+', label: 'Technologies', color: '#A855F7' },
-  { value: '100%', label: 'Dedication', color: '#F59E0B' },
-];
+
 
 const About = () => {
   const containerRef = useRef<HTMLElement>(null);
@@ -52,20 +47,7 @@ const About = () => {
           ease: 'power3.out',
         }
       );
-      gsap.fromTo(
-        '.about-stat',
-        { y: 36, opacity: 0, scale: 0.9, rotateX: 14, transformPerspective: 900 },
-        {
-          scrollTrigger: { trigger: '.about-stats', start: 'top 85%', toggleActions: 'play none none reverse' },
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          rotateX: 0,
-          stagger: 0.08,
-          duration: 0.75,
-          ease: 'power3.out',
-        }
-      );
+
     }, containerRef);
     return () => ctx.revert();
   }, []);
@@ -106,17 +88,7 @@ const About = () => {
             </div>
           </div>
 
-          {/* Stats */}
-          <div className="about-stats grid grid-cols-2 md:grid-cols-4 gap-5 mt-10 pt-10 border-t border-[rgba(255,255,255,0.08)]">
-            {stats.map((stat, i) => (
-              <div key={i} className="about-stat reactive-card rounded-2xl p-4 text-center group cursor-default" style={{ '--accent': stat.color } as React.CSSProperties}>
-                <span className="block text-4xl font-bold text-white mb-1 transition-colors duration-300" style={{ textShadow: `0 0 20px ${stat.color}60` }}>
-                  {stat.value}
-                </span>
-                <span className="text-[#94A3B8] text-xs uppercase tracking-widest font-semibold">{stat.label}</span>
-              </div>
-            ))}
-          </div>
+
         </div>
       </div>
     </section>
