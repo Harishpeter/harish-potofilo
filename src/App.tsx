@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -48,7 +48,7 @@ function App() {
   }, []);
 
   return (
-    <div className="relative w-full min-h-screen bg-[#050505] overflow-hidden">
+    <div className="relative w-full min-h-screen bg-[#050505] overflow-x-clip">
       <Navbar />
       
       <main className="relative z-10 w-full flex flex-col items-center">

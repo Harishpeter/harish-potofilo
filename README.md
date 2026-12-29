@@ -225,3 +225,9 @@ This portfolio demonstrates:
 
 
 > **SUBMISSION COMPLETE | ALL ANALYTICS VERIFIED | READY FOR PLATFORM REVIEW**
+
+
+
+
+
+ npm run dev

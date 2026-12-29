@@ -1,39 +1,63 @@
-import React, { useEffect, useRef } from 'react';
+﻿import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
-import { Award } from 'lucide-react';
+import { Award, ExternalLink } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const certifications = [
   {
-    title: 'NPTEL Certification',
-    issuer: 'NPTEL',
-    date: '2023',
-    color: '#4F46E5',
-    description: 'Completed comprehensive coursework and certification exams through the National Programme on Technology Enhanced Learning.',
+    title: 'Digidara Certificate',
+    issuer: 'Digidara',
+    date: '2026',
+    color: '#06B6D4',
+    description: 'Certificate issued by Digidara. Open the attached document to view the certificate and its details.',
+    file: '/certificates/digidara-certificate.pdf',
   },
   {
-    title: 'Coursera Certifications',
-    issuer: 'Coursera',
-    date: '2023',
-    color: '#06B6D4',
-    description: 'Earned professional certificates focusing on modern software development, data analytics, and engineering concepts.',
+    title: 'EV Scooter Project Certificate',
+    issuer: 'Mr. P. Harish',
+    date: '2024',
+    color: '#4F46E5',
+    description: 'Certificate related to the electric scooter project. Open the attached document to view the certificate and its details.',
+    file: '/certificates/mr-p-harish-ev-scooter.pdf',
+  },
+  {
+    title: 'TVS Training & Services Certificate',
+    issuer: 'TVS Training and Services Ltd.',
+    date: '2024',
+    color: '#A855F7',
+    description: 'Completed internship training in Data Analytics and Industry 4.0. Open the certificate image to view the issuer and training dates.',
+    file: '/certificates/tvs-motors-certificate.jpg',
   },
   {
     title: 'RIVALS 2024',
     issuer: 'Technical Symposium',
     date: '2024',
     color: '#A855F7',
-    description: 'Participated and demonstrated technical excellence at RIVALS 2024, showcasing innovative problem solving and design.',
+    description: 'Participated in RIVALS 2024, a technical symposium. Shared engineering ideas and engaged in problem-solving activities with fellow participants.',
+  },
+  {
+    title: 'NPTEL Certification',
+    issuer: 'NPTEL',
+    date: '2023',
+    color: '#4F46E5',
+    description: 'Completed structured online coursework and assessments through NPTEL. Built deeper subject knowledge through India’s national online learning platform.',
+  },
+  {
+    title: 'Coursera Certifications',
+    issuer: 'Coursera',
+    date: '2023',
+    color: '#06B6D4',
+    description: 'Completed courses in software development, data analytics, and engineering. Strengthened practical skills through guided lessons and assessments.',
   },
   {
     title: 'Additive Manufacturing Workshop',
     issuer: 'Engineering Institute',
     date: '2023',
     color: '#F59E0B',
-    description: 'Gained hands-on experience in 3D printing, advanced materials, and modern additive manufacturing techniques.',
+    description: 'Attended a hands-on workshop covering additive manufacturing and 3D printing. Explored materials, processes, and modern fabrication techniques.',
   },
 ];
 
@@ -88,31 +112,55 @@ const Certifications = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {certifications.map((cert, index) => (
-            <div
-              key={index}
-              className="cert-card reactive-card glass-panel p-8 opacity-0 translate-y-10 group hover:-translate-y-1 transition-all duration-300 cursor-default"
-              style={{ '--accent': cert.color } as React.CSSProperties}
-            >
-              <div className="flex items-start justify-between mb-5">
-                <div
-                  className="w-12 h-12 rounded-2xl flex items-center justify-center"
-                  style={{ background: cert.color + '20', border: `1px solid ${cert.color}40` }}
-                >
-                  <Award size={22} style={{ color: cert.color }} />
+          {certifications.map((cert) => {
+            const cardContent = (
+              <>
+                <div className="flex items-start justify-between mb-5">
+                  <div
+                    className="w-12 h-12 rounded-2xl flex items-center justify-center"
+                    style={{ background: cert.color + '20', border: `1px solid ${cert.color}40` }}
+                  >
+                    <Award size={22} style={{ color: cert.color }} />
+                  </div>
+                  <div className="flex items-center gap-2 text-[#94A3B8] text-xs font-mono tracking-widest mt-1">
+                    <span>{cert.date}</span>
+                    {cert.file && <ExternalLink size={20} aria-hidden="true" />}
+                  </div>
                 </div>
-                <span className="text-[#94A3B8] text-xs font-mono tracking-widest mt-1">{cert.date}</span>
-              </div>
-              <h3 className="text-xl font-bold text-white mb-1 tracking-tight">{cert.title}</h3>
-              <p
-                className="text-sm font-semibold mb-4 uppercase tracking-widest"
-                style={{ color: cert.color }}
+                <h3 className="text-xl font-bold text-white mb-1 tracking-tight">{cert.title}</h3>
+                <p
+                  className="text-sm font-semibold mb-4 uppercase tracking-widest"
+                  style={{ color: cert.color }}
+                >
+                  {cert.issuer}
+                </p>
+                <p className="min-h-10 text-[#94A3B8] text-sm font-light leading-relaxed">{cert.description}</p>
+              </>
+            );
+            const className = `cert-card reactive-card glass-panel block p-8 opacity-0 translate-y-10 group hover:-translate-y-1 transition-all duration-300 ${cert.file ? 'cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white' : 'cursor-default'}`;
+
+            return cert.file ? (
+              <a
+                key={cert.title}
+                href={cert.file}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${cert.title}`}
+                className={className}
+                style={{ '--accent': cert.color } as React.CSSProperties}
               >
-                {cert.issuer}
-              </p>
-              <p className="text-[#94A3B8] text-sm font-light leading-relaxed">{cert.description}</p>
-            </div>
-          ))}
+                {cardContent}
+              </a>
+            ) : (
+              <div
+                key={cert.title}
+                className={className}
+                style={{ '--accent': cert.color } as React.CSSProperties}
+              >
+                {cardContent}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

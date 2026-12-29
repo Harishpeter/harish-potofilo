@@ -1,24 +1,10 @@
-import React, { useEffect, useRef } from 'react';
+﻿import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const experiences = [
-  {
-    type: 'Experience',
-    year: '2022 - 2023',
-    role: 'Mechanical Design Engineer',
-    company: 'Mahindra & Mahindra Research Valley (MRV)',
-    location: 'Transmission Department',
-    description: [
-      'Contributed to prototype development and transmission system design for new vehicle projects.',
-      'Performed engineering design analysis and evaluation.',
-      'Coordinated procurement and assembly of transmission components.',
-      'Worked on prototype integration, validation testing and quality assurance.',
-    ],
-    color: '#4F46E5',
-  },
   {
     type: 'Internship',
     year: 'Feb 2026 - Jul 2026',
@@ -32,6 +18,18 @@ const experiences = [
       'Completed a real-life project by applying the concepts learned during the internship.',
     ],
     color: '#38BDF8',
+  },
+  {
+    type: 'Education',
+    year: '2023 - 2026',
+    role: 'Bachelor of Engineering (Mechanical)',
+    company: 'Dr. N.G.P Institute of Technology',
+    location: 'Score: 72%',
+    description: [
+      'Deepened knowledge in mechanical systems and modern engineering principles.',
+      'Participated in hands-on projects blending mechanical and software concepts.',
+    ],
+    color: '#06B6D4',
   },
   {
     type: 'Internship',
@@ -48,16 +46,18 @@ const experiences = [
     color: '#10B981',
   },
   {
-    type: 'Education',
-    year: '2023 - 2026',
-    role: 'Bachelor of Engineering (Mechanical)',
-    company: 'Dr. N.G.P Institute of Technology',
-    location: 'Score: 72%',
+    type: 'Experience',
+    year: '2022 - 2023',
+    role: 'Mechanical Design Engineer',
+    company: 'Mahindra & Mahindra Research Valley (MRV)',
+    location: 'Transmission Department',
     description: [
-      'Deepened knowledge in mechanical systems and modern engineering principles.',
-      'Participated in hands-on projects blending mechanical and software concepts.',
+      'Contributed to prototype development and transmission system design for new vehicle projects.',
+      'Performed engineering design analysis and evaluation.',
+      'Coordinated procurement and assembly of transmission components.',
+      'Worked on prototype integration, validation testing and quality assurance.',
     ],
-    color: '#06B6D4',
+    color: '#4F46E5',
   },
   {
     type: 'Education',
